@@ -64,11 +64,12 @@
 - Chain assignments, author residue numbering and DNA chain identity for all four entries were confirmed against the RCSB data API and the deposited mmCIF coordinates on 2026-12-06, not recalled.
 - The single-structure specification was loaded end to end against the hosted viewer (dms-viz v0.8.6): both backgrounds appear in the legend, and the heatmap, line plots and structure panel all render.
 - The published specification was fetched back from GitHub Pages on 2026-12-06 and is byte for byte identical to the local file. It is served as `application/json` with `access-control-allow-origin: *`, which is what the viewer needs, and is 5.6 MB uncompressed but 432 KB over the wire because Pages gzips it.
-- The four-structure specification has not yet been clicked through panel by panel in the viewer.
+- The four-structure specification was opened in the hosted viewer on 2026-12-06 and confirmed to render.
 - Rebuilding from this repository alone reproduces the specification byte for byte.
 
 ## Changelog
 
+- 2026-12-06: confirmed the four-structure browser renders in the hosted viewer, and removed the old single-structure sitemap, which four per-structure sitemaps replace.
 - 2026-12-06: made the repository public and enabled GitHub Pages, so the link in the manuscript resolves.
 - 2026-12-06: added [index.html](./index.html) so the manuscript cites one short, stable URL, and added the link to the Data and Code Availability section of `manuscripts/dms` in the `rasilab/cenpa` repository.
 - 2026-12-06: added `3R45`, `6BUZ` and `6MUP` alongside `7PII` as selectable datasets, moved the viewer description into [description.md](./description.md), and wrote one sitemap per structure.
