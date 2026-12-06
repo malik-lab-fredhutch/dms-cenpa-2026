@@ -9,7 +9,7 @@
 
 - Open <https://malik-lab-fredhutch.github.io/dms-cenpa-2026>. This is the address the manuscript cites.
 - That address is [index.html](./index.html), a redirect to the hosted viewer loading [cenpa_dms.json](./cenpa_dms.json) from the same site. It exists so the manuscript carries one short, stable URL; if the viewer's own URL ever changes, that file is the only thing to update, and printed copies of the paper stay correct.
-- **Two things must be true for the link to work, and neither is true as of 2026-12-06.** The repository must be **public**, because the viewer fetches the specification from the reader's browser and a private repository returns 404 to everyone, authors included. **GitHub Pages must be enabled** on the `main` branch at the repository root; Pages on a private repository needs GitHub Enterprise, so making the repository public settles both.
+- The link only works because this repository is **public** and **GitHub Pages is enabled** on `main` at the repository root. The viewer fetches the specification from the reader's browser, so a private repository would return 404 to everyone, authors included. Do not make this repository private again without first moving the specification somewhere else public.
 - The viewer's `data` parameter must point at a raw, public, CORS-accessible URL. A `github.com/.../blob/...` page URL does not work. The raw URL `https://raw.githubusercontent.com/malik-lab-fredhutch/dms-cenpa-2026/main/cenpa_dms.json` also works and is the fallback if Pages is not enabled; it is longer and tied to the branch name.
 
 ## What is here
@@ -62,11 +62,14 @@
 
 - All 5,725 wildtype residues in the input and in each of the four datasets of the written specification were checked against UniProt P49450, fetched from the REST API on 2026-12-06. The script raises if any disagree.
 - Chain assignments, author residue numbering and DNA chain identity for all four entries were confirmed against the RCSB data API and the deposited mmCIF coordinates on 2026-12-06, not recalled.
-- The single-structure specification was loaded end to end against the hosted viewer (dms-viz v0.8.6): both backgrounds appear in the legend, and the heatmap, line plots and structure panel all render. The four-structure specification has not yet been loaded in the viewer, because the repository is private and the viewer cannot reach it.
+- The single-structure specification was loaded end to end against the hosted viewer (dms-viz v0.8.6): both backgrounds appear in the legend, and the heatmap, line plots and structure panel all render.
+- The published specification was fetched back from GitHub Pages on 2026-12-06 and is byte for byte identical to the local file. It is served as `application/json` with `access-control-allow-origin: *`, which is what the viewer needs, and is 5.6 MB uncompressed but 432 KB over the wire because Pages gzips it.
+- The four-structure specification has not yet been clicked through panel by panel in the viewer.
 - Rebuilding from this repository alone reproduces the specification byte for byte.
 
 ## Changelog
 
+- 2026-12-06: made the repository public and enabled GitHub Pages, so the link in the manuscript resolves.
 - 2026-12-06: added [index.html](./index.html) so the manuscript cites one short, stable URL, and added the link to the Data and Code Availability section of `manuscripts/dms` in the `rasilab/cenpa` repository.
 - 2026-12-06: added `3R45`, `6BUZ` and `6MUP` alongside `7PII` as selectable datasets, moved the viewer description into [description.md](./description.md), and wrote one sitemap per structure.
 - 2026-12-06: first version. Built in `rasilab/cenpa` as `analysis/maria/deepseq/2026-12-06_i067_dms_viz`, then moved here with its five input tables so this repository stands alone.
